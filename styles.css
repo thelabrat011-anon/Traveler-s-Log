@@ -1,0 +1,859 @@
+/* ============================================
+   VARIABLES CSS (Modo Oscuro / Claro)
+   ============================================ */
+:root {
+    /* ----- Modo Oscuro (por defecto) ----- */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #16161f;
+    --bg-input: #1a1a25;
+    --bg-hover: #1f1f2a;
+    --text-primary: #e8e0d0;
+    --text-secondary: #8a8a9a;
+    --text-muted: #5a5a6a;
+    --accent-1: #c9a84c;
+    --accent-2: #4a7a7a;
+    --accent-3: #7a4a7a;
+    --border-color: #2a2a3a;
+    --border-light: rgba(201, 168, 76, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --scrollbar-track: #0a0a0f;
+    --scrollbar-thumb: #2a2a3a;
+}
+
+/* ----- Modo Claro ----- */
+[data-theme="light"] {
+    --bg-primary: #f5f0eb;
+    --bg-secondary: #ede8e0;
+    --bg-card: #ffffff;
+    --bg-input: #f0ebe5;
+    --bg-hover: #f5f0ea;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a5a;
+    --text-muted: #8a8a8a;
+    --accent-1: #8a6a2a;
+    --accent-2: #3a6a6a;
+    --accent-3: #6a3a6a;
+    --border-color: #d0c8c0;
+    --border-light: rgba(138, 106, 42, 0.2);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --scrollbar-track: #f5f0eb;
+    --scrollbar-thumb: #d0c8c0;
+}
+
+/* ============================================
+   RESET Y BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-1);
+}
+
+/* ===== RUIDO DE FONDO ===== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.4s ease;
+}
+
+[data-theme="light"] body::before {
+    opacity: 0.1;
+}
+
+/* ===== SCANLINE ===== */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(201, 168, 76, 0.01) 3px, rgba(201, 168, 76, 0.01) 4px);
+    z-index: 9998;
+}
+
+/* ============================================
+   CURSOR
+   ============================================ */
+.cursor {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--accent-1);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+}
+
+.cursor-follower {
+    width: 4px;
+    height: 4px;
+    background: var(--accent-1);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transition: all 0.1s ease;
+    box-shadow: 0 0 20px var(--accent-1);
+}
+
+/* ============================================
+   LOADER
+   ============================================ */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 1.5s ease, background 0.4s ease;
+}
+
+#loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-container {
+    text-align: center;
+    max-width: 400px;
+}
+
+.loader-terminal {
+    font-family: 'Fira Code', monospace;
+    color: var(--accent-1);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.loader-bar {
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.loader-bar::after {
+    content: '';
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    animation: loading 2.5s ease forwards;
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.loader-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 2px;
+    animation: pulse-text 2s infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ============================================
+   TIPOGRAFÍA
+   ============================================ */
+h1, h2, h3, .logo span {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+p {
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    background: rgba(10, 10, 15, 0.92);
+    backdrop-filter: blur(16px);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    transition: all 0.4s ease;
+}
+
+[data-theme="light"] header {
+    background: rgba(245, 240, 235, 0.92);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    color: var(--accent-1);
+    font-size: 1.4rem;
+    opacity: 0.8;
+    transition: color 0.3s ease;
+}
+
+.logo span {
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+}
+
+.logo .version {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    opacity: 0.5;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+nav a i {
+    font-size: 0.9rem;
+}
+
+nav a:hover {
+    color: var(--accent-1);
+}
+
+nav a.active {
+    color: var(--accent-1);
+    border-bottom: 1px solid var(--accent-1);
+    padding-bottom: 4px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.btn-tema {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.btn-tema:hover {
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+}
+
+#fecha-hora {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+   ============================================ */
+#app-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+    min-height: 70vh;
+    transition: all 0.3s ease;
+}
+
+/* ============================================
+   PÁGINA: INICIO
+   ============================================ */
+.page-inicio {
+    text-align: center;
+    padding: 4rem 0 2rem;
+}
+
+.page-inicio .hero-icon {
+    font-size: 4rem;
+    color: var(--accent-1);
+    opacity: 0.3;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.page-inicio h1 {
+    margin-bottom: 1rem;
+}
+
+.page-inicio .subtitulo {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-style: italic;
+}
+
+.page-inicio .stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin: 2.5rem 0;
+}
+
+.page-inicio .stats .stat-item {
+    text-align: center;
+}
+
+.page-inicio .stats .stat-number {
+    font-family: 'Fira Code', monospace;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent-1);
+}
+
+.page-inicio .stats .stat-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.page-inicio .frase {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 2rem auto 0;
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+    opacity: 0.6;
+}
+
+/* ============================================
+   PÁGINA: BITÁCORA
+   ============================================ */
+.page-bitacora .entrada {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.page-bitacora .entrada:hover {
+    border-color: var(--border-light);
+}
+
+.page-bitacora .entrada .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.page-bitacora .entrada .meta .fecha {
+    letter-spacing: 1px;
+}
+
+.page-bitacora .entrada .meta .autor {
+    color: var(--accent-1);
+    opacity: 0.8;
+}
+
+.page-bitacora .entrada h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.page-bitacora .entrada .contenido {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+.page-bitacora .entrada .contenido p {
+    margin-bottom: 0.8rem;
+}
+
+.page-bitacora .entrada .acciones {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.page-bitacora .entrada .acciones button {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 4px 16px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+.page-bitacora .entrada .acciones .btn-leer:hover {
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+}
+
+.page-bitacora .entrada .acciones .btn-eliminar:hover {
+    border-color: #6a3a3a;
+    color: #ff6a6a;
+}
+
+.page-bitacora .sin-entradas {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+.page-bitacora .sin-entradas i {
+    font-size: 3rem;
+    opacity: 0.2;
+    margin-bottom: 1rem;
+}
+
+/* ============================================
+   PÁGINA: ESCRIBIR
+   ============================================ */
+.page-escribir .form-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.page-escribir .form-container .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.page-escribir .form-container label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.page-escribir .form-container input,
+.page-escribir .form-container textarea {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.page-escribir .form-container input:focus,
+.page-escribir .form-container textarea:focus {
+    outline: none;
+    border-color: var(--accent-1);
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.05);
+}
+
+.page-escribir .form-container textarea {
+    min-height: 250px;
+    resize: vertical;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.page-escribir .form-container .char-counter {
+    text-align: right;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    margin-top: 0.3rem;
+}
+
+.page-escribir .form-container .btn-enviar {
+    background: transparent;
+    border: 1px solid var(--accent-1);
+    color: var(--accent-1);
+    padding: 12px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.page-escribir .form-container .btn-enviar:hover {
+    background: var(--accent-1);
+    color: var(--bg-primary);
+}
+
+.page-escribir .form-container .btn-enviar:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.page-escribir .form-container .info-extra {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+    opacity: 0.6;
+}
+
+/* ============================================
+   PÁGINA: ARCHIVO
+   ============================================ */
+.page-archivo .archivo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.page-archivo .archivo-grid .pagina {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.page-archivo .archivo-grid .pagina:hover {
+    border-color: var(--accent-1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+.page-archivo .archivo-grid .pagina .numero {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.page-archivo .archivo-grid .pagina .icono {
+    font-size: 2rem;
+    color: var(--accent-1);
+    opacity: 0.3;
+    margin: 0.5rem 0;
+    transition: opacity 0.3s;
+}
+
+.page-archivo .archivo-grid .pagina .titulo-pagina {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    opacity: 0.4;
+    letter-spacing: 0.5px;
+}
+
+.page-archivo .archivo-grid .pagina.llena {
+    border-color: var(--border-light);
+}
+
+.page-archivo .archivo-grid .pagina.llena .icono {
+    opacity: 0.8;
+    color: var(--accent-1);
+}
+
+.page-archivo .archivo-grid .pagina.llena .titulo-pagina {
+    opacity: 0.8;
+    color: var(--text-primary);
+}
+
+.page-archivo .paginacion-archivo {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.page-archivo .paginacion-archivo button {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 3px;
+}
+
+.page-archivo .paginacion-archivo button:hover {
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+}
+
+.page-archivo .paginacion-archivo button.active {
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+}
+
+/* ============================================
+   INDICADOR OFFLINE
+   ============================================ */
+#status-offline {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    z-index: 9999;
+    transition: all 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 2.5rem;
+    background: var(--bg-primary);
+    transition: background 0.4s ease;
+}
+
+.footer-content {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.footer-content .footer-small {
+    font-size: 0.65rem;
+    margin-top: 0.3rem;
+    opacity: 0.4;
+}
+
+.footer-terminal {
+    text-align: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    opacity: 0.3;
+}
+
+.footer-terminal .blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    #fecha-hora {
+        font-size: 0.6rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .page-inicio .stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .page-bitacora .entrada {
+        padding: 1.5rem;
+    }
+
+    .page-bitacora .entrada .meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    #app-content {
+        padding: 2rem 1rem;
+    }
+
+    .page-archivo .archivo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .page-archivo .archivo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .page-archivo .archivo-grid .pagina {
+        padding: 1rem 0.5rem;
+    }
+
+    .logo span {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        gap: 0.8rem;
+    }
+
+    nav a {
+        font-size: 0.75rem;
+    }
+
+    .page-escribir .form-container textarea {
+        min-height: 180px;
+    }
+}
